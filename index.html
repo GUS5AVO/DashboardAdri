@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Evolutivo - SR Suplementos | GM Soluções</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFD700',
+                        secondary: '#000000',
+                        accent: '#FFED4E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .timeline-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFD700 0%, #FFED4E 100%);
+        }
+
+        .dark .gradient-bg {
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 100%);
+        }
+
+        .progress-bar {
+            transition: width 1s ease-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .month-card {
+            border-left: 4px solid #FFD700;
+        }
+
+        .dark .month-card {
+            border-left-color: #FFED4E;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="gradient-bg text-black py-8 px-4 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">🗓️ Dashboard Evolutivo</h1>
+                    <p class="text-lg md:text-xl font-semibold">SR Suplementos - 5 Meses de Projeto</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm font-medium">Cliente: <span class="font-bold">Adriana</span></p>
+                    <p class="text-sm font-medium">Período: <span class="font-bold">Maio → Outubro 2025</span></p>
+                    <p class="text-sm font-medium">Responsável: <span class="font-bold">GM Soluções</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+
+        <!-- Progress Overview -->
+        <section class="mb-12 fade-in">
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-3xl">📊</span>
+                    Progresso Geral do Projeto
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+                    <div class="text-center p-4 bg-white dark:bg-gray-700 rounded-lg shadow">
+                        <div class="text-3xl font-bold text-primary stat-number">5</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">Meses Completos</div>
+                    </div>
+                    <div class="text-center p-4 bg-white dark:bg-gray-700 rounded-lg shadow">
+                        <div class="text-3xl font-bold text-green-600 stat-number">100%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">Base Estruturada</div>
+                    </div>
+                    <div class="text-center p-4 bg-white dark:bg-gray-700 rounded-lg shadow">
+                        <div class="text-3xl font-bold text-blue-600 stat-number">3</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">Canais Ativos</div>
+                    </div>
+                    <div class="text-center p-4 bg-white dark:bg-gray-700 rounded-lg shadow">
+                        <div class="text-3xl font-bold text-purple-600 stat-number">6</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">Próximas Ações</div>
+                    </div>
+                    <div class="text-center p-4 bg-white dark:bg-gray-700 rounded-lg shadow">
+                        <div class="text-3xl font-bold text-primary stat-number">🎯</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">Fase de Escala</div>
+                    </div>
+                </div>
+                <div class="bg-gray-200 dark:bg-gray-600 rounded-full h-4 overflow-hidden">
+                    <div class="gradient-bg h-full progress-bar" style="width: 83%"></div>
+                </div>
+                <p class="text-center mt-2 text-sm text-gray-600 dark:text-gray-300">Fase 5 de 6 Concluída</p>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center">📍 Linha do Tempo - Evolução Estratégica</h2>
+
+            <!-- Month 1 -->
+            <div class="mb-8 fade-in">
+                <div class="month-card bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-primary rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold text-black timeline-dot">
+                                1
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                                <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">MÊS 1 – BASE ESTRUTURAL</h3>
+                                <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-semibold">Maio 2025</span>
+                            </div>
+                            <p class="text-lg font-semibold text-primary mb-4">🎯 Foco: Identidade + Reconhecimento</p>
+                            <div class="grid md:grid-cols-2 gap-3 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Estruturamos perfil e marca</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Ajustamos bio e posicionamento comercial</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Criamos Landing Page de reconhecimento</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Definimos paleta oficial (preto, branco, amarelo)</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Produzimos vídeos e criativos base</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 p-4 rounded">
+                                <p class="font-semibold text-green-800 dark:text-green-300">🧩 Resultado:</p>
+                                <p class="text-green-700 dark:text-green-200">Marca padronizada e pronta pra escalar com consistência visual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="mb-8 fade-in" style="animation-delay: 0.1s">
+                <div class="month-card bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-primary rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold text-black timeline-dot" style="animation-delay: 0.2s">
+                                2
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                                <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">MÊS 2 – AJUSTE INTERNO E PÚBLICO-ALVO</h3>
+                                <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-semibold">Junho 2025</span>
+                            </div>
+                            <p class="text-lg font-semibold text-primary mb-4">🎯 Foco: Direcionamento estratégico</p>
+                            <div class="grid md:grid-cols-2 gap-3 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Iniciamos ajustes internos de comunicação</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Refinamos público-alvo real</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Testes de copy e criativos</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 p-4 rounded">
+                                <p class="font-semibold text-green-800 dark:text-green-300">🧩 Resultado:</p>
+                                <p class="text-green-700 dark:text-green-200">Melhor entendimento do público comprador e tom de voz de marca.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="mb-8 fade-in" style="animation-delay: 0.2s">
+                <div class="month-card bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-primary rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold text-black timeline-dot" style="animation-delay: 0.4s">
+                                3
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                                <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">MÊS 3 – VEICULAÇÃO E CUSTOS</h3>
+                                <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-semibold">Julho 2025</span>
+                            </div>
+                            <p class="text-lg font-semibold text-primary mb-4">🎯 Foco: Tráfego pago + início do grupo</p>
+                            <div class="grid md:grid-cols-2 gap-3 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Iniciamos rastreamento de campanhas (Meta Ads)</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-500 text-xl">⚠</span>
+                                    <span class="text-base">Custos elevados e bloqueios frequentes</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Criamos grupo "Dicas da Adri"</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 p-4 rounded">
+                                <p class="font-semibold text-green-800 dark:text-green-300">🧩 Resultado:</p>
+                                <p class="text-green-700 dark:text-green-200">Engajamento orgânico crescente, mas performance paga limitada pelo custo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="mb-8 fade-in" style="animation-delay: 0.3s">
+                <div class="month-card bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-primary rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold text-black timeline-dot" style="animation-delay: 0.6s">
+                                4
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                                <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">MÊS 4 – TRAVAS E REESTRUTURAÇÃO</h3>
+                                <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-semibold">Agosto 2025</span>
+                            </div>
+                            <p class="text-lg font-semibold text-primary mb-4">🎯 Foco: Copy, Funil e Mensagens</p>
+                            <div class="grid md:grid-cols-2 gap-3 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-red-500 text-xl">✗</span>
+                                    <span class="text-base">Travamento operacional por bloqueios</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Revisamos copy, funil e mensagens</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Reformulamos scripts WhatsApp</span>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-4 rounded">
+                                <p class="font-semibold text-yellow-800 dark:text-yellow-300">🧩 Resultado:</p>
+                                <p class="text-yellow-700 dark:text-yellow-200">Base de campanha pronta, mas ainda limitada por travas de política e entrega.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="mb-8 fade-in" style="animation-delay: 0.4s">
+                <div class="month-card bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 shadow-lg card-hover border-2 border-primary">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 md:w-16 md:h-16 gradient-bg rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold text-black timeline-dot" style="animation-delay: 0.8s">
+                                5
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3">
+                                <h3 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">MÊS 5 – REPOSICIONAMENTO MULTICANAL</h3>
+                                <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm font-semibold">Outubro 2025 - ATUAL</span>
+                            </div>
+                            <p class="text-lg font-semibold text-primary mb-4">🎯 Foco: Escala e Diversificação</p>
+                            <div class="grid md:grid-cols-2 gap-3 mb-4">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Reajuste completo da estratégia de mídia</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Expansão: Google Ads, TikTok Ads, UGC</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Otimização Meta Ads com política segura</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-green-500 text-xl">✓</span>
+                                    <span class="text-base">Testes de novas criativas e funis</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 p-4 rounded">
+                                <p class="font-semibold text-green-800 dark:text-green-300">🧩 Resultado:</p>
+                                <p class="text-green-700 dark:text-green-200">Estrutura de aquisição híbrida para reduzir dependência da Meta e retomar crescimento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Vision -->
+        <section class="mb-12 fade-in" style="animation-delay: 0.5s">
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-6 md:p-8 shadow-lg border-2 border-blue-200 dark:border-blue-700">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-3xl">🧭</span>
+                    VISÃO ATUAL
+                </h2>
+                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 mb-4">
+                    <p class="text-xl md:text-2xl font-bold text-center text-blue-600 dark:text-blue-400 italic">
+                        "Não travamos — recalibramos."
+                    </p>
+                </div>
+                <p class="text-base md:text-lg leading-relaxed">
+                    A <span class="font-bold text-primary">GM Soluções</span> e <span class="font-bold text-primary">Adriana</span> estão reconfigurando o funil completo para operar em múltiplos canais, evitando bloqueios e garantindo previsibilidade de resultados.
+                </p>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="mb-12 fade-in" style="animation-delay: 0.6s">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-3xl">🎯</span>
+                PRÓXIMOS PASSOS (Out → Dez)
+            </h2>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="gradient-bg text-black">
+                            <tr>
+                                <th class="px-4 md:px-6 py-4 text-left text-sm md:text-base font-bold">Área</th>
+                                <th class="px-4 md:px-6 py-4 text-left text-sm md:text-base font-bold">Ação</th>
+                                <th class="px-4 md:px-6 py-4 text-left text-sm md:text-base font-bold">Meta</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-flex items-center gap-2 font-semibold">
+                                        <span class="text-xl">📈</span>
+                                        <span class="text-sm md:text-base">Aquisição</span>
+                                    </span>
+                                </td>
+                                <td class="px-4 md:px-6 py-4 text-sm md:text-base">Escalar Google + Meta + TikTok Ads</td>
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                                        Reduzir custo por lead em 25%
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-flex items-center gap-2 font-semibold">
+                                        <span class="text-xl">👥</span>
+                                        <span class="text-sm md:text-base">Orgânico</span>
+                                    </span>
+                                </td>
+                                <td class="px-4 md:px-6 py-4 text-sm md:text-base">Fortalecer grupo "Dicas da Adri"</td>
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                                        +10 novos clientes/mês
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-flex items-center gap-2 font-semibold">
+                                        <span class="text-xl">🎥</span>
+                                        <span class="text-sm md:text-base">Influência</span>
+                                    </span>
+                                </td>
+                                <td class="px-4 md:px-6 py-4 text-sm md:text-base">Produção de UGCs estratégicos</td>
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-block bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                                        3 vídeos/semana
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-flex items-center gap-2 font-semibold">
+                                        <span class="text-xl">💬</span>
+                                        <span class="text-sm md:text-base">Comercial</span>
+                                    </span>
+                                </td>
+                                <td class="px-4 md:px-6 py-4 text-sm md:text-base">Script e follow-up automatizado</td>
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-block bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                                        Aumentar conversão WhatsApp
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-flex items-center gap-2 font-semibold">
+                                        <span class="text-xl">⚙️</span>
+                                        <span class="text-sm md:text-base">Estrutura</span>
+                                    </span>
+                                </td>
+                                <td class="px-4 md:px-6 py-4 text-sm md:text-base">Integração CRM GM Soluções</td>
+                                <td class="px-4 md:px-6 py-4">
+                                    <span class="inline-block bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                                        Base 100% rastreável
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Insights -->
+        <section class="mb-12 fade-in" style="animation-delay: 0.7s">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
+                <span class="text-3xl">💡</span>
+                Insights Estratégicos
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-lg font-bold mb-2">Adaptação Contínua</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                        Capacidade de pivotar estratégias diante de bloqueios técnicos, mantendo o projeto em evolução constante.
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-lg font-bold mb-2">Identidade Consolidada</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                        Base visual e comunicacional sólida permite escalabilidade sem perda de reconhecimento de marca.
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-lg font-bold mb-2">Multicanal Estratégico</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                        Diversificação de canais reduz risco e aumenta alcance, garantindo previsibilidade de resultados.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-4 mt-12">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg font-semibold mb-2">GM Soluções × SR Suplementos</p>
+            <p class="text-sm text-gray-400">Dashboard Evolutivo | Atualizado em Outubro 2025</p>
+            <div class="mt-4 flex justify-center gap-4 text-xs text-gray-500">
+                <span>✓ Confidencial</span>
+                <span>✓ Uso Interno</span>
+                <span>✓ Estratégico</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Smooth scroll animation for fade-in elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            observer.observe(el);
+        });
+
+        // Animate progress bar on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.progress-bar').style.width = '83%';
+            }, 500);
+        });
+
+        // Add ripple effect to cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(255, 215, 0, 0.3)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+
+                const rect = this.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(40);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
